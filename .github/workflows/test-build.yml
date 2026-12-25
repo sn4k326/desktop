@@ -196,7 +196,16 @@ jobs:
         New-Item -ItemType Directory -Force $out | Out-Null
         Set-Location $out
         git init -q .
-        Copy-Item "$build/Testing/Temporary/LastTest*.log" . -ErrorAction Continue
+        $log = Get-Item "$build/Testing/Temporary/LastTest.log*" | Select-Object -First 1
+        "$build $($log.Name) $($log.Length)" | Out-File sizes.txt
+        Compress-Archive -Path $log.FullName -DestinationPath log.zip
+        # keep the interesting tests readable
+        $keep = $false
+        $lines = foreach ($line in [System.IO.File]::ReadLines($log.FullName)) {
+            if ($line -match '^\d+/\d+ Testing: (\S+)') { $keep = $Matches[1] -match 'releasepolicy|zsettings' }
+            if ($keep) { $line }
+        }
+        $lines | Out-File -Encoding utf8 tests.txt
         Copy-Item "${env:GITHUB_WORKSPACE}/ui/*" . -ErrorAction Continue
         "$build" | Out-File info.txt
         git add -A
