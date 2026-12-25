@@ -16,9 +16,14 @@
 #include "gui/translations.h"
 #include "libsync/configfile.h"
 #include "libsync/theme.h"
+#include "libsync/vfs/vfs.h"
 #include "resources/jsontheme.h"
 
 Q_LOGGING_CATEGORY(lcGeneralSettings, "gui.generalsettings", QtInfoMsg)
+namespace {
+constexpr qint64 bytesPerGB = 1000 * 1000 * 1000;
+}
+
 namespace OCC {
 
 GeneralSettings::GeneralSettings(QWidget *parent)
@@ -91,6 +96,50 @@ void GeneralSettings::setMoveToTrash(bool enabled)
     ConfigFile().setMoveToTrash(enabled);
     Q_EMIT moveToTrashChanged();
     Q_EMIT syncOptionsChanged();
+}
+
+bool GeneralSettings::supportsReleaseUnchanged() const
+{
+    return VfsPluginManager::instance().bestAvailableVfsMode() == Vfs::Mode::WindowsCfApi;
+}
+
+int GeneralSettings::releaseMaxDays() const
+{
+    return static_cast<int>(ConfigFile().releasePolicy().maxAge.count());
+}
+
+void GeneralSettings::setReleaseMaxDays(int days)
+{
+    auto policy = ConfigFile().releasePolicy();
+    policy.maxAge = std::chrono::days(days);
+    ConfigFile().setReleasePolicy(policy);
+    Q_EMIT releasePolicyChanged();
+}
+
+int GeneralSettings::releaseLargeFileSizeGB() const
+{
+    return static_cast<int>(ConfigFile().releasePolicy().largeFileSize / bytesPerGB);
+}
+
+void GeneralSettings::setReleaseLargeFileSizeGB(int size)
+{
+    auto policy = ConfigFile().releasePolicy();
+    policy.largeFileSize = size * bytesPerGB;
+    ConfigFile().setReleasePolicy(policy);
+    Q_EMIT releasePolicyChanged();
+}
+
+int GeneralSettings::releaseMaxDaysLarge() const
+{
+    return static_cast<int>(ConfigFile().releasePolicy().maxAgeLarge.count());
+}
+
+void GeneralSettings::setReleaseMaxDaysLarge(int days)
+{
+    auto policy = ConfigFile().releasePolicy();
+    policy.maxAgeLarge = std::chrono::days(days);
+    ConfigFile().setReleasePolicy(policy);
+    Q_EMIT releasePolicyChanged();
 }
 
 QString GeneralSettings::language() const
