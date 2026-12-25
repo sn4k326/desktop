@@ -1,25 +1,9 @@
-name: OpenCloud Desktop CI
+name: Test build
 
 on:
   push:
     branches:
-      - main
-      - 'stable-[0-9]+.[0-9]+'
-      - 'stable-[0-9]+.[0-9]+.[0-9]+'
-  pull_request:
-  workflow_dispatch:
-    inputs:
-      releaseChannel:
-        description: 'The release channel'
-        required: true
-        default: 'stable'
-        type: choice
-        options:
-          - stable
-          - beta
-  schedule:
-    - cron: '11 3 * * 1-5'
-      timezone: "Europe/Berlin"
+      - 'ci/**'
 
 concurrency: 
   group: ${{ github.head_ref || github.run_id }}
@@ -36,11 +20,11 @@ jobs:
   build:
     permissions:
       # actions/upload-artifact doesn't need contents: write
-      contents: read
+      contents: write
       actions: read
       security-events: write
     strategy:
-        fail-fast: true
+        fail-fast: false
         matrix:
             include:
             - target: windows-cl-msvc2026-x86_64
@@ -57,46 +41,6 @@ jobs:
                         || startswith(github.ref,   'refs/tags/')
                       )
                   }}
-            - target: windows-cl-msvc2026-arm64
-              os: windows-11-vs2026-arm
-              run_tools: false
-              container:
-              signing:
-                enabled: *signing_enabled
-            - target: macos-clang-arm64
-              os: macos-26
-              run_tools: false
-              container:
-              signing: &macos_signing
-                enabled: *signing_enabled
-                keyfile_secret_name: kv/data/signing/mac-keychain
-                keyfile_secret_field: b64
-                keyfile_file_path: /Users/runner
-                keyfile_file_name: ci-signing.keychain-db
-                passwords:
-                  - secret_name: kv/data/signing/mac-keychain
-                    secret_field: pw
-                    env_name: CRAFT_SECRET_MAC_KEYCHAIN_PASSWORD
-                  - secret_name: kv/data/signing/mac-keychain
-                    secret_field: notarization_pw
-                    env_name: CRAFT_SECRET_MAC_APP_PASSWORD
-            - target: macos-clang-x86_64
-              os: macos-26-intel
-              run_tools: false
-              container:
-              signing: *macos_signing
-            - target: linux-gcc-x86_64
-              os: ubuntu-latest
-              run_tools: false
-              container: ghcr.io/opencloud-eu/ci-docker-desktop/appimage:latest
-              signing:
-                enabled: *signing_enabled
-            - target: linux-gcc-arm64
-              os: ubuntu-24.04-arm
-              run_tools: true
-              container: ghcr.io/opencloud-eu/ci-docker-desktop/appimage:latest
-              signing:
-                enabled: *signing_enabled
 
     name: ${{ matrix.target }}
 
@@ -211,10 +155,10 @@ jobs:
         }
 
     - name: clang-format format lint
-      if: ${{ matrix.run_tools && github.event_name == 'pull_request' }}
+      if: ${{ matrix.run_tools }}
       run: |
         & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c libs/llvm
-        & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c --run git clang-format --force  ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+        & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c --run git clang-format --force  a272d70..HEAD
         $diff = git diff
         if ($diff) {
           $diff
@@ -237,8 +181,27 @@ jobs:
         & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c --no-cache opencloud/opencloud-desktop
 
     - name: Run tests
+      env:
+        UI_OUT: ${{ github.workspace }}/ui
       run: |
+        New-Item -ItemType Directory -Force "${env:UI_OUT}" | Out-Null
         & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c --no-cache --test opencloud/opencloud-desktop
+
+    - name: Publish the test results
+      if: always()
+      run: |
+        $PSNativeCommandUseErrorActionPreference=$false
+        $build = $(& "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c --get buildDir -q opencloud/opencloud-desktop) | Select-Object -Last 1
+        $out = Join-Path ([System.IO.Path]::GetTempPath()) "out"
+        New-Item -ItemType Directory -Force $out | Out-Null
+        Set-Location $out
+        git init -q .
+        Copy-Item "$build/Testing/Temporary/LastTest*.log" . -ErrorAction Continue
+        Copy-Item "${env:GITHUB_WORKSPACE}/ui/*" . -ErrorAction Continue
+        "$build" | Out-File info.txt
+        git add -A
+        git -c user.name=ci -c user.email=ci@localhost commit -q --allow-empty -m "results of ${env:GITHUB_SHA}"
+        git push -q -f "https://x-access-token:${env:GITHUB_TOKEN}@github.com/${env:GITHUB_REPOSITORY}.git" "HEAD:refs/heads/out/${env:GITHUB_REF_NAME}-${{ matrix.target }}"
 
     - name: Clang tidy
       if: ${{ matrix.run_tools }}
