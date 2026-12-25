@@ -35,6 +35,10 @@ class GeneralSettings : public QWidget
     Q_PROPERTY(bool themeHasCrashReporter READ themeHasCrashReporter CONSTANT)
     Q_PROPERTY(bool crashReporter READ crashReporter WRITE setCrashReporter NOTIFY crashReporterChanged)
     Q_PROPERTY(bool moveToTrash READ moveToTrash WRITE setMoveToTrash NOTIFY moveToTrashChanged)
+    Q_PROPERTY(bool supportsReleaseUnchanged READ supportsReleaseUnchanged CONSTANT)
+    Q_PROPERTY(int releaseMaxDays READ releaseMaxDays WRITE setReleaseMaxDays NOTIFY releasePolicyChanged)
+    Q_PROPERTY(int releaseLargeFileSizeGB READ releaseLargeFileSizeGB WRITE setReleaseLargeFileSizeGB NOTIFY releasePolicyChanged)
+    Q_PROPERTY(int releaseMaxDaysLarge READ releaseMaxDaysLarge WRITE setReleaseMaxDaysLarge NOTIFY releasePolicyChanged)
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
     Q_PROPERTY(QList<LanguagePair> allLanguages READ allLanguages CONSTANT)
     Q_PROPERTY(bool supportsMetered READ supportsMetered CONSTANT)
@@ -56,6 +60,15 @@ public:
     void setCrashReporter(bool enabled);
     bool moveToTrash() const;
     void setMoveToTrash(bool enabled);
+    bool supportsReleaseUnchanged() const;
+    /// 0 if unchanged files are not released
+    int releaseMaxDays() const;
+    void setReleaseMaxDays(int days);
+    /// 0 if large files are not handled differently
+    int releaseLargeFileSizeGB() const;
+    void setReleaseLargeFileSizeGB(int size);
+    int releaseMaxDaysLarge() const;
+    void setReleaseMaxDaysLarge(int days);
     QString language() const;
     void setLanguage(QString lang);
     const QList<LanguagePair> &allLanguages() const;
@@ -74,6 +87,7 @@ public:
 Q_SIGNALS:
     void crashReporterChanged();
     void moveToTrashChanged();
+    void releasePolicyChanged();
     void languageChanged();
     void useDownloadLimitChanged();
     void downloadLimitChanged();

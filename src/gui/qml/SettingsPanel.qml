@@ -185,6 +185,67 @@ Pane {
             }
 
             RowLayout {
+                visible: generalSettings.supportsReleaseUnchanged
+
+                CheckBox {
+                    id: releaseUnchangedCheckBox
+                    text: qsTranslate("OCC::GeneralSettings", "Free up space of files not changed for")
+                    leftPadding: 0
+                    rightPadding: 0
+
+                    checked: generalSettings.releaseMaxDays > 0
+                    onToggled: generalSettings.releaseMaxDays = checked ? 30 : 0
+                }
+
+                DaysComboBox {
+                    Accessible.name: qsTranslate("OCC::GeneralSettings", "Days until unchanged files are freed up")
+                    enabled: releaseUnchangedCheckBox.checked
+                    days: generalSettings.releaseMaxDays
+                    onDaysSelected: value => generalSettings.releaseMaxDays = value
+                }
+            }
+
+            RowLayout {
+                visible: generalSettings.supportsReleaseUnchanged
+                enabled: releaseUnchangedCheckBox.checked
+
+                CheckBox {
+                    id: releaseLargeCheckBox
+                    text: qsTranslate("OCC::GeneralSettings", "Free up files larger than")
+                    leftPadding: 0
+                    rightPadding: 0
+
+                    checked: generalSettings.releaseLargeFileSizeGB > 0
+                    onToggled: {
+                        if (checked && generalSettings.releaseMaxDaysLarge == 0)
+                            generalSettings.releaseMaxDaysLarge = 10;
+                        generalSettings.releaseLargeFileSizeGB = checked ? 1 : 0;
+                    }
+                }
+
+                SpinBox {
+                    Accessible.name: qsTranslate("OCC::GeneralSettings", "Size of large files in GB")
+                    enabled: releaseLargeCheckBox.checked
+                    editable: true
+                    from: 1
+                    to: 1000
+                    value: Math.max(1, generalSettings.releaseLargeFileSizeGB)
+                    onValueModified: generalSettings.releaseLargeFileSizeGB = value
+                }
+
+                Label {
+                    text: qsTranslate("OCC::GeneralSettings", "GB already after")
+                }
+
+                DaysComboBox {
+                    Accessible.name: qsTranslate("OCC::GeneralSettings", "Days until large unchanged files are freed up")
+                    enabled: releaseLargeCheckBox.checked
+                    days: generalSettings.releaseMaxDaysLarge
+                    onDaysSelected: value => generalSettings.releaseMaxDaysLarge = value
+                }
+            }
+
+            RowLayout {
                 Button {
                     text: qsTranslate("OCC::GeneralSettings", "Edit Ignored Files")
                     onClicked: generalSettings.slotIgnoreFilesEditor()
@@ -250,6 +311,24 @@ Pane {
                 }
             }
         }
+    }
+
+    // Lets the user choose a number of days, a different value from the config file is kept
+    component DaysComboBox: ComboBox {
+        required property int days
+        signal daysSelected(int value)
+
+        readonly property list<int> choices: {
+            let out = [5, 10, 15, 20, 30, 60, 90];
+            if (days > 0 && !out.includes(days))
+                out.push(days);
+            return out.sort((a, b) => a - b);
+        }
+
+        model: choices
+        currentIndex: choices.indexOf(days)
+        displayText: days > 0 ? qsTranslate("OCC::GeneralSettings", "%1 days").arg(days) : ""
+        onActivated: index => daysSelected(choices[index])
     }
 
     // Reusable GroupBox with three radio buttons and a SpinBox
