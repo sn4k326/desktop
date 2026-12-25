@@ -97,11 +97,12 @@ namespace CfApiWrapper {
 
     bool isDehydratedPlaceholder(const FileSystem::Path &path);
 
-    /** Stores the time of the download as last access time.
+    /** Keeps a file that was just downloaded on demand on this device.
      *
-     * The modification time is the one of the server, without this a file would look unused right after it was downloaded.
+     * Stores the time of the download as last access time, the modification time is the one of the server.
+     * If the file was online-only the pin state is reset, otherwise the next sync would release the content again.
      */
-    bool markDownloaded(const FileSystem::Path &path);
+    void markDownloaded(const FileSystem::Path &path);
 
     /// The latest of the creation, access and modification time, an invalid date on error or if the file is not in sync
     QDateTime unchangedSince(const Utility::Handle &handle);

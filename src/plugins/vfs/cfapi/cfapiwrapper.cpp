@@ -542,20 +542,22 @@ OCC::Result<void, QString> OCC::CfApiWrapper::disconnectSyncRoot(CF_CONNECTION_K
     }
 }
 
-bool OCC::CfApiWrapper::markDownloaded(const FileSystem::Path &path)
+void OCC::CfApiWrapper::markDownloaded(const FileSystem::Path &path)
 {
     const auto handle = Utility::Handle::createHandle(path, {.accessMode = FILE_WRITE_ATTRIBUTES});
     if (!handle) {
         qCWarning(lcCfApiWrapper) << u"Failed to mark as downloaded" << path << handle.errorMessage();
-        return false;
+        return;
     }
     FILETIME now;
     GetSystemTimeAsFileTime(&now);
     if (!SetFileTime(handle, nullptr, &now, nullptr)) {
-        qCWarning(lcCfApiWrapper) << u"Failed to mark as downloaded" << path << Utility::formatWinError(GetLastError());
-        return false;
+        qCWarning(lcCfApiWrapper) << u"Failed to store the download time" << path << Utility::formatWinError(GetLastError());
     }
-    return true;
+    const auto info = findPlaceholderInfo<CF_PLACEHOLDER_BASIC_INFO>(handle);
+    if (info && info.pinState() == PinState::OnlineOnly) {
+        std::ignore = setPinState(handle, PinState::Unspecified, NoRecurse);
+    }
 }
 
 QDateTime OCC::CfApiWrapper::unchangedSince(const Utility::Handle &handle)
