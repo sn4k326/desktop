@@ -1,0 +1,214 @@
+34/40 Testing: testreleasepolicy
+34/40 Test: testreleasepolicy
+Command: "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/testreleasepolicy"
+Directory: /github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/test
+"testreleasepolicy" start time: Dec 25 16:35 UTC
+Output:
+----------------------------------------------------------
+sync.configfile: Using custom config dir  "/tmp/OpenCloud-unit-test-testreleasepolicy-qJhWjv/config"
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/tls" ...
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqcertonlybackend.so"
+26-12-25 16:35:21:567 [ debug qt.core.plugin.loader ]	[ unknown ]:	Found metadata in lib /github/home/craft/CraftMaster/linux-gcc-arm64/plugins/tls/libqcertonlybackend.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QTlsBackend",
+    "archlevel": 0,
+    "className": "QTlsBackendCertOnly",
+    "debug": false,
+    "version": 396288
+}
+
+
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqopensslbackend.so"
+26-12-25 16:35:21:567 [ debug qt.core.plugin.loader ]	[ unknown ]:	Found metadata in lib /github/home/craft/CraftMaster/linux-gcc-arm64/plugins/tls/libqopensslbackend.so, metadata=
+{
+    "IID": "org.qt-project.Qt.QTlsBackend",
+    "archlevel": 0,
+    "className": "QTlsBackendOpenSSL",
+    "debug": false,
+    "version": 396288
+}
+
+
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqopensslbackend.so.debug"
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqcertonlybackend.so.debug"
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/tls" ...
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/tls" ...
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqcertonlybackend.so"
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqopensslbackend.so"
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqopensslbackend.so.debug"
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqcertonlybackend.so.debug"
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:567 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/tls" ...
+26-12-25 16:35:21:567 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/tls/libqcertonlybackend.so" loaded library
+26-12-25 16:35:21:568 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/tls/libqopensslbackend.so" loaded library
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/OpenCloud_vfs_cfapi"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/OpenCloud_vfs_cfapi.so"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/libOpenCloud_vfs_cfapi"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/libOpenCloud_vfs_cfapi.so"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/OpenCloud_vfs_cfapi"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/OpenCloud_vfs_cfapi.so"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/libOpenCloud_vfs_cfapi"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/libOpenCloud_vfs_cfapi.so"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	"OpenCloud_vfs_cfapi" not found
+26-12-25 16:35:21:569 [ debug sync.plugins ]	[ OCC::VfsPluginManager::createPluginFactoryInternal(OCC::Vfs::Mode) const::<lambda()> ]:	Plugin doesn't exist: "" LibraryPath: QList("/github/home/craft/CraftMaster/linux-gcc-arm64/plugins", "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin")
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/OpenCloud_vfs_openvfs"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/OpenCloud_vfs_openvfs.so"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/libOpenCloud_vfs_openvfs"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/libOpenCloud_vfs_openvfs.so"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/OpenCloud_vfs_openvfs"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/OpenCloud_vfs_openvfs.so"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/libOpenCloud_vfs_openvfs"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/libOpenCloud_vfs_openvfs.so"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	"OpenCloud_vfs_openvfs" not found
+26-12-25 16:35:21:569 [ debug sync.plugins ]	[ OCC::VfsPluginManager::createPluginFactoryInternal(OCC::Vfs::Mode) const::<lambda()> ]:	Plugin doesn't exist: "" LibraryPath: QList("/github/home/craft/CraftMaster/linux-gcc-arm64/plugins", "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin")
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/OpenCloud_vfs_off"
+26-12-25 16:35:21:569 [ debug qt.core.plugin.loader ]	[ unknown ]:	Trying... "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/OpenCloud_vfs_off.so"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.loader ]	[ unknown ]:	Found metadata in lib /github/home/craft/CraftMaster/linux-gcc-arm64/plugins/OpenCloud_vfs_off.so, metadata=
+{
+    "IID": "eu.opencloud.PluginFactory",
+    "MetaData": {
+        "type": "vfs",
+        "version": "6.0.0"
+    },
+    "archlevel": 0,
+    "className": "OffVfsPluginFactory",
+    "debug": false,
+    "version": 396288
+}
+
+
+26-12-25 16:35:21:570 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/OpenCloud_vfs_off.so" loaded library
+26-12-25 16:35:21:570 [ debug default ]	[ OCC::Logger::setLogRules ]:	"sync.httplogger=true\n*=true"
+26-12-25 16:35:21:570 [ debug default ]	[ OCC::Logger::setLogRules ]:	"gui.*.debug=true\nsync.httplogger=true\nsync.*.debug=true\n*=true"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation" ...
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqnetworkmanager.so.debug"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqnetworkmanager.so"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.loader ]	[ unknown ]:	Found metadata in lib /github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation/libqnetworkmanager.so, metadata=
+{
+    "IID": "org.qt-project.Qt.NetworkInformationBackendFactory",
+    "archlevel": 0,
+    "className": "QNetworkManagerNetworkInformationBackendFactory",
+    "debug": false,
+    "version": 396288
+}
+
+
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqconnman.so"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.loader ]	[ unknown ]:	Found metadata in lib /github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation/libqconnman.so, metadata=
+{
+    "IID": "org.qt-project.Qt.NetworkInformationBackendFactory",
+    "archlevel": 0,
+    "className": "QConnManNetworkInformationBackendFactory",
+    "debug": false,
+    "version": 396288
+}
+
+
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqglib.so"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.loader ]	[ unknown ]:	Found metadata in lib /github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation/libqglib.so, metadata=
+{
+    "IID": "org.qt-project.Qt.NetworkInformationBackendFactory",
+    "archlevel": 0,
+    "className": "QGlibNetworkInformationBackendFactory",
+    "debug": false,
+    "version": 396288
+}
+
+
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqglib.so.debug"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqconnman.so.debug"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/networkinformation" ...
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation" ...
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqnetworkmanager.so.debug"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqnetworkmanager.so"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqconnman.so"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqglib.so"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqglib.so.debug"
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:570 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqconnman.so.debug"
+26-12-25 16:35:21:571 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:571 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/networkinformation" ...
+26-12-25 16:35:21:571 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation/libqnetworkmanager.so" loaded library
+26-12-25 16:35:21:571 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation/libqconnman.so" loaded library
+26-12-25 16:35:21:571 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation/libqglib.so" loaded library
+26-12-25 16:35:21:573 [ debug qt.core.library ]	[ unknown ]:	"libdbus-1" loaded library
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation" ...
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqnetworkmanager.so.debug"
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqnetworkmanager.so"
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqconnman.so"
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqglib.so"
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqglib.so.debug"
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqconnman.so.debug"
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:573 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/networkinformation" ...
+26-12-25 16:35:21:574 [ debug gui.netinfo ]	[ {anonymous}::loadQNetworkInformationBackend ]:	Loaded network information backend: "glib"
+26-12-25 16:35:21:574 [ debug gui.netinfo ]	[ {anonymous}::loadQNetworkInformationBackend ]:	Supported features: QFlags<QNetworkInformation::Feature>(Reachability|CaptivePortal|Metered)
+26-12-25 16:35:21:574 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation" ...
+26-12-25 16:35:21:574 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqnetworkmanager.so.debug"
+26-12-25 16:35:21:574 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:574 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqnetworkmanager.so"
+26-12-25 16:35:21:575 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:575 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqconnman.so"
+26-12-25 16:35:21:575 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:575 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqglib.so"
+26-12-25 16:35:21:575 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Got keys from plugin meta data QList()
+26-12-25 16:35:21:575 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqglib.so.debug"
+26-12-25 16:35:21:575 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:575 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	looking at "libqconnman.so.debug"
+26-12-25 16:35:21:575 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	Not a valid plugin: "The shared library was not found."
+26-12-25 16:35:21:575 [ debug qt.core.plugin.factoryloader ]	[ unknown ]:	checking directory path "/github/home/craft/CraftMaster/linux-gcc-arm64/build/opencloud/opencloud-desktop/work/build/bin/networkinformation" ...
+26-12-25 16:35:21:575 [ debug gui.netinfo ]	[ {anonymous}::loadQNetworkInformationBackend ]:	Available backends: "glib, connman, networkmanager"
+********* Start testing of TestReleasePolicy *********
+Config: Using QtTest library 6.12.1, Qt 6.12.1 (arm64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.1 20250110 (Red Hat 14.2.1-13)), almalinux 9.8
+PASS   : TestReleasePolicy::initTestCase()
+PASS   : TestReleasePolicy::testShouldRelease(small, recent)
+PASS   : TestReleasePolicy::testShouldRelease(small, unchanged)
+PASS   : TestReleasePolicy::testShouldRelease(just below the limit)
+PASS   : TestReleasePolicy::testShouldRelease(large, recent)
+PASS   : TestReleasePolicy::testShouldRelease(large, unchanged)
+PASS   : TestReleasePolicy::testDisabled()
+PASS   : TestReleasePolicy::testUnknownDate()
+PASS   : TestReleasePolicy::testGracePeriod()
+PASS   : TestReleasePolicy::testLargeFilesAreNeverKeptLonger()
+PASS   : TestReleasePolicy::testNoLargeFileRule()
+PASS   : TestReleasePolicy::cleanupTestCase()
+Totals: 12 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TestReleasePolicy *********
+﻿OpenCloud 6.0.0.13 60452c Libraries Qt 6.12.1, OpenSSL 4.1.1 1 Dec 2026 Using virtual files plugin: off OS: almalinux-9.8 (kernel: 7.0.0-1020-azure, build arch: arm64, CPU arch: arm64) testreleasepolicy
+26-12-25 16:35:21:575 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/tls/libqcertonlybackend.so" unloaded library 
+26-12-25 16:35:21:575 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/tls/libqopensslbackend.so" unloaded library 
+26-12-25 16:35:21:575 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation/libqnetworkmanager.so" unloaded library 
+26-12-25 16:35:21:576 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation/libqconnman.so" unloaded library 
+26-12-25 16:35:21:576 [ debug qt.core.library ]	[ unknown ]:	"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/networkinformation/libqglib.so" unloaded library 
+"libdbus-1" unloaded library 
+"/github/home/craft/CraftMaster/linux-gcc-arm64/plugins/OpenCloud_vfs_off.so" unloaded library 
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"testreleasepolicy" end time: Dec 25 16:35 UTC
+"testreleasepolicy" time elapsed: 00:00:00
+----------------------------------------------------------
+
