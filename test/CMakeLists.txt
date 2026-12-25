@@ -84,3 +84,9 @@ opencloud_add_test(JobQueue)
 
 add_subdirectory(modeltests)
 add_subdirectory(cmaketests)
+
+if (WIN32)
+    find_package(Qt6 REQUIRED COMPONENTS QuickWidgets)
+    link_libraries(Qt6::QuickWidgets Qt6::Widgets)
+    opencloud_add_test(ZSettingsUi)
+endif()

@@ -4,6 +4,7 @@
 #ifndef MIRALL_GENERALSETTINGS_H
 #define MIRALL_GENERALSETTINGS_H
 
+#include "gui/opencloudguilib.h"
 #include "qmlutils.h"
 
 #include <QWidget>
@@ -29,7 +30,7 @@ public:
  * @brief The GeneralSettings class
  * @ingroup gui
  */
-class GeneralSettings : public QWidget
+class OPENCLOUD_GUI_EXPORT GeneralSettings : public QWidget
 {
     Q_OBJECT
     Q_PROPERTY(bool themeHasCrashReporter READ themeHasCrashReporter CONSTANT)
