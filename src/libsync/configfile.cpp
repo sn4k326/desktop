@@ -76,10 +76,22 @@ const QString pauseSyncWhenMeteredC()
     return QStringLiteral("pauseWhenMetered");
 }
 const QString moveToTrashC() { return QStringLiteral("moveToTrash"); }
-const QString releaseMaxDaysC() { return QStringLiteral("ReleaseUnchanged/maxDays"); }
-const QString releaseLargeFileSizeC() { return QStringLiteral("ReleaseUnchanged/largeFileSize"); }
-const QString releaseMaxDaysLargeC() { return QStringLiteral("ReleaseUnchanged/maxDaysLarge"); }
-const QString releaseEnabledSinceC() { return QStringLiteral("ReleaseUnchanged/enabledSince"); }
+const QString releaseMaxDaysC()
+{
+    return QStringLiteral("ReleaseUnchanged/maxDays");
+}
+const QString releaseLargeFileSizeC()
+{
+    return QStringLiteral("ReleaseUnchanged/largeFileSize");
+}
+const QString releaseMaxDaysLargeC()
+{
+    return QStringLiteral("ReleaseUnchanged/maxDaysLarge");
+}
+const QString releaseEnabledSinceC()
+{
+    return QStringLiteral("ReleaseUnchanged/enabledSince");
+}
 
 const QString issuesWidgetFilterC()
 {
